@@ -32,3 +32,11 @@ fig1.update_layout(xaxis_title='Data', yaxis_title='Número de Casos Acumulados'
 fig1.show()
 
 st.plotly_chart(fig1, use_container_width=True)
+
+filtro1 = df.query('Country == "Brazil" or Country == "United States of America"')
+
+fig2 = px.line(filtro1, x = 'Date_reported', y = 'Cumulative_cases',
+               color = 'Country', title = 'Dados de Covid-19 no mundo - Segundo a OMS')
+fig2.update_layout(xaxis_title='Data', yaxis_title='Número de Casos Acumulados',
+                   title_font_size=30)
+fig2.show()
