@@ -9,9 +9,6 @@ Original file is located at
 #Criar Dashboard
 """
 
-#instalamos a biblioteca do streamlit, porque o colab precisa usar também
-
-!pip install -q streamlit
 
 #vamos fazer os imports necessários para construção do dash
 
@@ -25,9 +22,8 @@ st.set_page_config(page_title='DashCovid', layout='wide')
 #vamos dar um titulo para nosso dashboard
 st.title('DASHCOVID: Um dashboard sobre dados de Covid-19 - Ano 2020')
 
-df = pd.read_csv('/content/WHO_time_series - WHO_time_series.csv')
+df = pd.read_csv('WHO_time_series - WHO_time_series.csv')
 
-df.head()
 
 fig1 = px.line(df, x = 'Date_reported', y = 'Cumulative_cases',
                color = 'Country', title = 'Dados de Covid-19 no mundo - Segundo a OMS')
